@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { ChefHat, LogIn, UserPlus } from 'lucide-react'
+import { ChefHat, LogIn, UserPlus, Hotel } from 'lucide-react'
 import Header from '@/components/homePage/Header'
 import MenuSection from '@/components/homePage/MenuSection'
 import Cart from '@/components/homePage/Cart'
@@ -38,6 +38,16 @@ export default function HomePage() {
             Découvrez notre délicieuse sélection de plats et boissons. 
             Ajoutez vos favoris au panier et passez votre commande facilement.
           </p>
+
+          <div className="mt-6 flex items-center justify-center gap-3">
+            <button
+              onClick={() => handleNavigation('/hotel')}
+              className="inline-flex items-center gap-2 rounded-md bg-restaurant-600 hover:bg-restaurant-700 text-white px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-restaurant-500"
+            >
+              <Hotel className="h-4 w-4" />
+              Accéder à l'hôtel
+            </button>
+          </div>
         </div>
 
         <MenuSection />

@@ -24,33 +24,33 @@ export class OfflineStorage {
   private dbName = 'restaurant-offline'
   private version = 1
   private db: IDBDatabase | null = null
-
-  async init(): Promise<void> {
-    return new Promise((resolve, reject) => {
+  
+    async init(): Promise<void> {
+      return new Promise((resolve, reject) => {
       const request = indexedDB.open(this.dbName, this.version)
 
       request.onerror = () => {
         reject(new Error('Erreur lors de l\'ouverture de la base de données IndexedDB'))
       }
 
-      request.onsuccess = () => {
+        request.onsuccess = () => {
         this.db = request.result
         resolve()
       }
-
-      request.onupgradeneeded = (event) => {
+  
+        request.onupgradeneeded = (event) => {
         const db = (event.target as IDBOpenDBRequest).result
-
-        // Store pour les plats
-        if (!db.objectStoreNames.contains('dishes')) {
+          
+          // Store pour les plats
+          if (!db.objectStoreNames.contains('dishes')) {
           const dishesStore = db.createObjectStore('dishes', { keyPath: 'id' })
           dishesStore.createIndex('category', 'data.category', { unique: false })
           dishesStore.createIndex('isAvailable', 'data.isAvailable', { unique: false })
           dishesStore.createIndex('lastModified', 'lastModified', { unique: false })
-        }
-
-        // Store pour les commandes
-        if (!db.objectStoreNames.contains('orders')) {
+          }
+  
+          // Store pour les commandes
+          if (!db.objectStoreNames.contains('orders')) {
           const ordersStore = db.createObjectStore('orders', { keyPath: 'id' })
           ordersStore.createIndex('status', 'data.status', { unique: false })
           ordersStore.createIndex('orderTime', 'data.orderTime', { unique: false })
@@ -58,15 +58,15 @@ export class OfflineStorage {
         }
 
         // Store pour la queue de synchronisation
-        if (!db.objectStoreNames.contains('sync_queue')) {
+          if (!db.objectStoreNames.contains('sync_queue')) {
           const syncStore = db.createObjectStore('sync_queue', { keyPath: 'id', autoIncrement: true })
           syncStore.createIndex('synced', 'synced', { unique: false })
           syncStore.createIndex('collection', 'collection', { unique: false })
           syncStore.createIndex('timestamp', 'timestamp', { unique: false })
-        }
-
-        // Store pour les métadonnées
-        if (!db.objectStoreNames.contains('metadata')) {
+          }
+  
+          // Store pour les métadonnées
+          if (!db.objectStoreNames.contains('metadata')) {
           db.createObjectStore('metadata', { keyPath: 'key' })
         }
       }
@@ -278,4 +278,4 @@ export class OfflineStorage {
       this.db = null
     }
   }
-}
+  }
